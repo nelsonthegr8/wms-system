@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WMS - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">📦 WMS</div>
+    <div class="nav-links">
+      <a href="/" class="active">Dashboard</a>
+      <a href="/orders">Orders</a>
+      <a href="/putaway">Putaway</a>
+      <a href="/packout">Packout</a>
+      <a href="/audit">Audit</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Warehouse Dashboard</h1>
+    <div class="stats-grid" id="stats"></div>
+    <div class="card-grid">
+      <a href="/orders" class="nav-card">
+        <div class="nav-card-icon">📋</div>
+        <h2>Orders</h2>
+        <p>View incoming orders and fulfillment progress</p>
+      </a>
+      <a href="/putaway" class="nav-card">
+        <div class="nav-card-icon">📥</div>
+        <h2>Putaway</h2>
+        <p>Record received inventory into locations</p>
+      </a>
+      <a href="/packout" class="nav-card">
+        <div class="nav-card-icon">📤</div>
+        <h2>Packout</h2>
+        <p>Fulfill and pack orders for shipment</p>
+      </a>
+      <a href="/audit" class="nav-card">
+        <div class="nav-card-icon">🔍</div>
+        <h2>Audit</h2>
+        <p>Verify and reconcile inventory locations</p>
+      </a>
+    </div>
+  </main>
+  <script>
+    async function loadStats() {
+      try {
+        const [orders, inventory] = await Promise.all([
+          fetch('/api/orders').then(r => r.json()),
+          fetch('/api/putaway/inventory').then(r => r.json())
+        ]);
+        const pending = orders.filter(o => o.status === 'pending').length;
+        const partial = orders.filter(o => o.status === 'partial').length;
+        const shipped = orders.filter(o => o.status === 'shipped').length;
+        const totalSkus = [...new Set(inventory.map(i => i.sku))].length;
+        const totalQty = inventory.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('stats').innerHTML = `
+          <div class="stat-card"><div class="stat-num">${pending}</div><div class="stat-label">Pending Orders</div></div>
+          <div class="stat-card"><div class="stat-num">${partial}</div><div class="stat-label">Partial Orders</div></div>
+          <div class="stat-card"><div class="stat-num">${shipped}</div><div class="stat-label">Shipped</div></div>
+          <div class="stat-card"><div class="stat-num">${totalSkus}</div><div class="stat-label">Unique SKUs</div></div>
+          <div class="stat-card"><div class="stat-num">${totalQty}</div><div class="stat-label">Total Units</div></div>
+        `;
+      } catch(e) { console.error(e); }
+    }
+    loadStats();
+  </script>
+</body>
+</html>

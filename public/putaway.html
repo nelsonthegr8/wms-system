@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WMS - Putaway</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">📦 WMS</div>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/orders">Orders</a>
+      <a href="/putaway" class="active">Putaway</a>
+      <a href="/packout">Packout</a>
+      <a href="/audit">Audit</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Putaway</h1>
+    <div class="two-col">
+      <!-- Putaway Form -->
+      <div class="card">
+        <h2>Record Putaway</h2>
+        <form id="putawayForm" enctype="multipart/form-data">
+          <div class="form-group">
+            <label for="location_id">Location ID</label>
+            <input type="text" id="location_id" name="location_id" placeholder="e.g. A-01-01" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="sku">SKU</label>
+            <input type="text" id="sku" name="sku" placeholder="Scan or type SKU" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="qty">Quantity</label>
+            <input type="number" id="qty" name="qty" min="1" value="1" required>
+          </div>
+          <div class="form-group">
+            <label for="operator">Operator (optional)</label>
+            <input type="text" id="operator" name="operator" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="image">SKU Image (optional)</label>
+            <div class="image-upload-area" id="imageUploadArea">
+              <input type="file" id="image" name="image" accept="image/*" class="file-input" onchange="previewImage(event)">
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <span class="upload-icon">📷</span>
+                <p>Click or drag to upload a photo of this SKU</p>
+                <p class="hint">JPG, PNG, GIF up to 5MB</p>
+              </div>
+              <img id="imagePreview" class="image-preview hidden" alt="SKU preview">
+              <button type="button" class="btn btn-sm btn-secondary hidden" id="removeImage" onclick="removeImage()">✕ Remove</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Record Putaway</button>
+        </form>
+        <div id="putawayMsg" class="msg hidden"></div>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Current Inventory</h2>
+          <input type="text" id="invSearch" placeholder="Filter SKU or location..." oninput="filterInventory()" class="search-input">
+        </div>
+        <div id="inventoryTable" class="table-wrap"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/putaway.js"></script>
+</body>
+</html>

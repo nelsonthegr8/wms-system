@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WMS - Inventory Audit</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">📦 WMS</div>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/orders">Orders</a>
+      <a href="/putaway">Putaway</a>
+      <a href="/packout">Packout</a>
+      <a href="/audit" class="active">Audit</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Inventory Audit</h1>
+
+    <!-- Step 1: Select Location -->
+    <div id="step1" class="step">
+      <div class="card">
+        <h2>Select Location to Audit</h2>
+        <div class="form-group">
+          <label for="locationInput">Location ID</label>
+          <div class="scan-row">
+            <input type="text" id="locationInput" placeholder="Scan or type location ID (e.g. A-01-01)" autocomplete="off">
+            <button class="btn btn-primary" onclick="loadLocation()">Load</button>
+          </div>
+        </div>
+        <h3>All Locations</h3>
+        <div id="locationsList" class="table-wrap"></div>
+      </div>
+    </div>
+
+    <!-- Step 2: Audit Counts -->
+    <div id="step2" class="step hidden">
+      <div class="card">
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="backToStep1()">← Back</button>
+          <h2 id="auditLocationTitle">Auditing Location</h2>
+        </div>
+        <p class="hint">Enter the actual counted quantity for each SKU. Discrepancies will be flagged.</p>
+        <div id="auditItems" class="audit-items"></div>
+        <div class="form-group">
+          <label for="auditOperator">Operator</label>
+          <input type="text" id="auditOperator" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="auditNotes">Notes</label>
+          <textarea id="auditNotes" placeholder="Any notes about this audit..." rows="2"></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="submitAudit()">Submit Audit</button>
+        <div id="auditMsg" class="msg hidden"></div>
+      </div>
+    </div>
+
+    <!-- Step 3: Audit Results -->
+    <div id="step3" class="step hidden">
+      <div class="card">
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="backToStep1()">← Audit Another Location</button>
+          <h2>Audit Complete</h2>
+        </div>
+        <div id="auditResults"></div>
+      </div>
+
+      <!-- History -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Recent Audit History</h2>
+          <button class="btn btn-secondary btn-sm" onclick="loadHistory()">🔄 Refresh</button>
+        </div>
+        <div id="auditHistory" class="table-wrap"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/audit.js"></script>
+</body>
+</html>

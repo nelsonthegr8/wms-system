@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WMS - Packout</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">📦 WMS</div>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/orders">Orders</a>
+      <a href="/putaway">Putaway</a>
+      <a href="/packout" class="active">Packout</a>
+      <a href="/audit">Audit</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Packout</h1>
+
+    <!-- Step 1: Select Order -->
+    <div id="step1" class="step">
+      <div class="card">
+        <div class="card-header">
+          <h2>Ready to Fulfill</h2>
+          <button class="btn btn-secondary" onclick="loadReadyOrders()">🔄 Refresh</button>
+        </div>
+        <p class="hint">Orders shown below have all required SKUs available in inventory.</p>
+        <div id="readyOrdersList"></div>
+        <div id="noOrders" class="empty-state hidden">
+          <div class="empty-icon">📭</div>
+          <p>No orders can be fulfilled with current inventory.</p>
+          <a href="/putaway" class="btn btn-secondary">Go to Putaway</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Pack Order -->
+    <div id="step2" class="step hidden">
+      <div class="card">
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="backToStep1()">← Back</button>
+          <h2 id="packOrderTitle">Pack Order</h2>
+        </div>
+        <div id="orderInfo" class="order-info-panel"></div>
+
+        <h3>Items to Pick</h3>
+        <div id="pickList" class="pick-list"></div>
+
+        <div class="scan-section">
+          <label for="skuScanInput">Scan SKU to confirm item:</label>
+          <div class="scan-row">
+            <input type="text" id="skuScanInput" placeholder="Scan barcode or type SKU..." autocomplete="off" onkeydown="handleScanKey(event)">
+            <button class="btn btn-secondary" onclick="confirmScan()">Confirm</button>
+          </div>
+          <p class="hint">Scan each SKU barcode to confirm it's been added to the box, or use "Confirm All" below.</p>
+        </div>
+
+        <div id="scanMsg" class="msg hidden"></div>
+
+        <div class="pack-actions">
+          <input type="text" id="operatorName" placeholder="Operator name (optional)">
+          <button class="btn btn-secondary" onclick="confirmAll()">✅ Confirm All Items</button>
+          <button class="btn btn-primary btn-full" id="packBtn" onclick="packOrder()" disabled>📦 Pack & Generate Label</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Label -->
+    <div id="step3" class="step hidden">
+      <div class="card">
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="backToStep1()">← Pack Another Order</button>
+          <h2>Shipping Label Ready</h2>
+        </div>
+        <div id="labelPanel"></div>
+        <div class="label-actions">
+          <button class="btn btn-primary" onclick="printLabel()">🖨️ Send to Thermal Printer</button>
+          <button class="btn btn-secondary" onclick="copyZPL()">📋 Copy ZPL</button>
+        </div>
+        <div class="zpl-preview">
+          <h3>ZPL Code</h3>
+          <pre id="zplCode" class="zpl-code"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/packout.js"></script>
+</body>
+</html>

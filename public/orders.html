@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WMS - Orders</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">📦 WMS</div>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/orders" class="active">Orders</a>
+      <a href="/putaway">Putaway</a>
+      <a href="/packout">Packout</a>
+      <a href="/audit">Audit</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="page-header">
+      <h1>Orders</h1>
+      <div class="filter-bar">
+        <select id="statusFilter" onchange="loadOrders()">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="partial">Partial</option>
+          <option value="shipped">Shipped</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="ordersContainer" class="orders-list"></div>
+
+    <!-- Order Detail Modal -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Order Details</h2>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/orders.js"></script>
+</body>
+</html>
